@@ -5,6 +5,7 @@ Nous déployons un site web (HTML/PHP) dans un conteneur Docker sur un
 serveur Linux, avec deux scripts bash : un pour déployer, un pour
 analyser la fréquentation.
 
+
 # Installation sur un serveur neuf
 
 # Cloner le dépôt
@@ -29,6 +30,19 @@ curl http://projet.test:8081
 
 - `scripts/deploy.sh` : met à jour le code avec git, reconstruit l'image Docker, remplace le conteneur `site` sur le port 8081, puis vérifie avec `curl` que le site répond. Il affiche « Déploiement réussi », ou un message d'échec et s'arrête avec `exit 1`.
 - `scripts/stats.sh` : lit le journal du conteneur avec `docker logs` et affiche le nombre de requêtes, le nombre d'erreurs 404, l'IP la plus active et la page la plus demandée. Il s'arrête avec un message clair si le conteneur n'existe pas ou n'a reçu aucune visite.
+
+
+## Captures d'écran
+
+### Déploiement
+![Déploiement réussi](captures/deploy.png)
+
+### Statistiques
+![Statistiques du serveur](captures/stats.png)
+
+### Vérification du site
+![Site accessible avec curl](captures/curl.png)
+
 
 ## Qui a fait quoi
 
