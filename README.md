@@ -7,21 +7,23 @@ analyser la fréquentation.
 
 # Installation sur un serveur neuf
 
-bash
-1. Cloner le dépôt
-mkdir -p ~/serveur && cd ~/serveur
+# Cloner le dépôt
+
+```bash
+mkdir -p ~/serveur
+cd ~/serveur
 git clone https://github.com/MMMZ-DZ4ever/projet-final.git
 cd projet-final
 
-2. Déclarer le domaine local
+# Déclarer le domaine local
 echo "127.0.0.1 projet.test" | sudo tee -a /etc/hosts
 
-3. Premier déploiement
+# Effectuer le premier déploiement
 ./scripts/deploy.sh
 
-4. Vérifier que le site répond
+# Vérifier que le site répond
 curl http://projet.test:8081
-
+```
 
 ## Les scripts
 
