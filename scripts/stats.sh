@@ -3,26 +3,32 @@
 # Définir le nom du conteneur
 CONTENEUR="site"
 
-# Récupérer les logs du conteneur
-LOGS=$(docker logs "$CONTENEUR" 2>/dev/null)
+# Vérifier que le conteneur existe
+if ! docker inspect "$CONTENEUR" >/dev/null 2>&1; then
+    echo "Erreur : le conteneur $CONTENEUR n'existe pas."
+    exit 1
+fi
 
-# Vérifier que le conteneur contient des logs
-if [ -z "$LOGS" ]; then
-    echo "Aucune visite trouvée ou conteneur inexistant."
+# Récupérer uniquement les requêtes HTTP dans les logs
+REQUETES=$(docker logs "$CONTENEUR" 2>/dev/null | grep ' - - ')
+
+# Vérifier qu'il y a des visites
+if [ -z "$REQUETES" ]; then
+    echo "Aucune visite trouvée."
     exit 1
 fi
 
 # Compter le nombre total de requêtes
-NB_REQUETES=$(echo "$LOGS" | grep -c ' - - ')
+NB_REQUETES=$(echo "$REQUETES" | wc -l)
 
 # Compter le nombre de réponses 404
-NB_404=$(echo "$LOGS" | grep -c '" 404 ')
+NB_404=$(echo "$REQUETES" | grep -c '" 404 ')
 
-# Trouver l'adresse IP ayant effectué le plus de requêtes
-IP_ACTIVE=$(echo "$LOGS" | awk '{print $1}' | sort | uniq -c | sort -rn | head -n 1)
+# Trouver l'adresse IP la plus active
+IP_ACTIVE=$(echo "$REQUETES" | cut -d ' ' -f1 | sort | uniq -c | sort -rn | head -n 1 | sed 's/^ *[0-9]* //')
 
 # Trouver la page la plus demandée
-PAGE_POPULAIRE=$(echo "$LOGS" | awk '{print $7}' | sort | uniq -c | sort -rn | head -n 1)
+PAGE_POPULAIRE=$(echo "$REQUETES" | cut -d '"' -f2 | cut -d ' ' -f2 | sort | uniq -c | sort -rn | head -n 1 | sed 's/^ *[0-9]* //')
 
 # Afficher les statistiques
 echo "===== Statistiques du serveur ====="
