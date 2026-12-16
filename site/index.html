@@ -12,6 +12,70 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
   <style>
+    :root {
+      --violet: #7057e8;
+      --violet-dark: #523ac2;
+      --dark: #17172b;
+      --light-bg: #f6f7fb;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--light-bg);
+      color: #24243a;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    .navbar {
+      background: rgba(255, 255, 255, .94);
+      backdrop-filter: blur(12px);
+    }
+
+    .brand-icon {
+      display: inline-grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      color: white;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #927cff, var(--violet-dark));
+    }
+
+    .hero {
+      padding: 105px 0 115px;
+      color: white;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(139, 115, 255, .35), transparent 28rem),
+        linear-gradient(125deg, #17172b, #29204f 65%, #3b3470);
+    }
+
+    .hero-label {
+      color: #c5baff;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      max-width: 800px;
+      font-weight: 800;
+      letter-spacing: -.045em;
+    }
+
+    .hero p {
+      max-width: 650px;
+      color: #d1d0e2;
+      line-height: 1.8;
+    }
+
+    .btn-violet {
+      color: white;
+      background: var(--violet);
+      border-color: var(--violet);
+    }
+
     
 
     .member-card {
